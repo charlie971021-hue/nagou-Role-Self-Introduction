@@ -1,0 +1,35 @@
+{
+  "name": "nagou-role-self-introduction",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.jsx",
+  "scripts": {
+    "test": "node --test",
+    "start": "remotion studio src/index.jsx",
+    "render": "remotion render src/index.jsx FoxClub out/FoxClub.mp4 --concurrency=4 --crf=16 --jpeg-quality=96 --audio-bitrate=256k",
+    "verify": "node verify.mjs",
+    "subtitles": "node subtitles.mjs",
+    "samples": "node samples.mjs",
+    "score": "node score.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/charlie971021-hue/nagou-Role-Self-Introduction.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/charlie971021-hue/nagou-Role-Self-Introduction/issues"
+  },
+  "homepage": "https://github.com/charlie971021-hue/nagou-Role-Self-Introduction#readme",
+  "dependencies": {
+    "@fontsource/fredoka": "5.3.1",
+    "@fontsource/noto-sans-tc": "5.3.2",
+    "@remotion/cli": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  }
+}
