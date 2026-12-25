@@ -28,6 +28,7 @@ test('art and soundtrack', () => {
 import { paint } from './src/pop.js'
 test('all frames use finite coordinates, balanced canvas state and valid artwork', () => {
   let depth = 0
+  let portrait
   const words = new Set()
   const ctx = new Proxy(
     {
@@ -46,6 +47,7 @@ test('all frames use finite coordinates, balanced canvas state and valid artwork
       },
       drawImage(img, ...args) {
         assert.ok(img)
+        portrait = img
         assert.ok(args.every(Number.isFinite))
       },
       createLinearGradient() {
@@ -89,8 +91,15 @@ test('all frames use finite coordinates, balanced canvas state and valid artwork
     )
     for (let i = 0; i < fps * cuts.at(-1); i++) {
       words.clear()
+      portrait = null
       paint(ctx, i / fps, images)
-      if (i === 120) assert.ok(words.has('奈'))
+      if (i < cuts[1] * fps) {
+        assert.equal(portrait, images.bubu)
+        assert.doesNotMatch([...words].join(''), /[奈語宇俱樂部]/)
+      }
+      if (i === 120) {
+        for (const ch of '元氣滿分') assert.ok(words.has(ch))
+      }
       const cue = cues.find(
         (q) => i === Math.round(((q.start + q.end) * fps) / 2),
       )

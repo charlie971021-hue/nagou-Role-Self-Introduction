@@ -176,51 +176,6 @@ function caption() {
     Math.min(k, (cue.end - t) * 16),
   )
 }
-function logo(x, y, k, s) {
-  place(x, y, -0.055, k, () => {
-    if (im.logo) {
-      const w = 990,
-        h = (w * im.logo.height) / im.logo.width
-      c.drawImage(im.logo, -w / 2, -h / 2, w, h)
-      return
-    }
-    place(0, 0, 0, pop(s, 0, 1.1), () => {
-      box(-512, -290, 1024, 580, 92, '#fffffffa', ink, 9)
-      mark(
-        'M-294 -28 Q-35 -180 270 -97 M-236 210 Q0 310 234 166',
-        null,
-        '#905cb6',
-        4,
-      )
-      mark(
-        'M0 -245 Q50 -141 101 -100 Q42 -42 0 14 Q-42 -42 -101 -100 Q-50 -141 0 -245Z',
-        white,
-        '#7444ca',
-        12,
-      )
-      mark('M0 -200 L70 -100 L0 7 L-70 -100Z', white, '#7444ca', 7)
-      place(0, -100, 0, 1, () => {
-        sparkle(0, 0, 66, '#9555cd')
-        sparkle(0, 0, 34 + 9 * sin(t * 5), '#debfff')
-      })
-      for (const [i, ch] of [...'奈語宇俱樂部'].entries()) {
-        c.font = '400 130px "Noto Sans TC"'
-        c.textAlign = 'center'
-        c.textBaseline = 'middle'
-        c.fillStyle = '#222025'
-        c.fillText(ch, (i - 2.5) * 152, 59)
-      }
-      sparkle(-298, 181, 24, '#988cce')
-      sparkle(328, -82, 21, '#a884dc')
-      for (const [X, Y] of [
-        [-216, 169],
-        [289, 158],
-        [292, -44],
-      ])
-        dot(X, Y, 6, '#9461b9')
-    })
-  })
-}
 const beat = 0.4
 const bounce = () => Math.pow(0.5 + 0.5 * cos((t * tau) / beat), 3)
 function english(str, x, y, size, fill, edge, w = 0) {
@@ -419,27 +374,45 @@ function bang(x, y, sx, sy, col = white) {
 }
 function opening(s) {
   stage(960, 540)
-  const p = pop(s, 0.11, 1)
-  place(960, 540, t * 0.077, p, () => {
-    ring(0, 0, 423, white, 9)
-    c.setLineDash([6, 26])
-    ring(0, 0, 457, ink, 7)
-    c.setLineDash([])
-  })
-  for (let i = 0; i < 10; i++) {
-    const a = (tau * i) / 10 + s * 0.54
-    star(
-      960 + 752 * cos(a),
-      540 + 428 * sin(a),
-      pop(s, i * 0.034) * (43 + (i % 3) * 12),
-      a,
-      [gold, pink, aqua][i % 3],
-    )
-  }
-  logo(960, 535 - 29 * bounce(), (1 + 0.027 * bounce()) * p, s - 0.06)
+  // Zoom from the victory pose to a circular manga portrait on the first beat.
+  const pull = open(s, 0, 0.85)
+  const punch = glide(s, 2.35, 1.22)
+  const bob = bounce()
   burst(s - 0.23, 960, 480, 994)
-  sun(398, 766 - 23 * bounce(), 1.33 * pop(s, 0.85), -0.21, true)
-  bolt(1474, 237, 1.24 * pop(s, 1.25), 0.27)
+  place(960, 542 - 9 * bob, 0, 1.16 - 0.16 * pull + 0.012 * bob, () => {
+    dot(0, 10, 465, ink)
+    dot(0, 0, 460, white)
+    dot(0, 0, 433, grad(0, -433, 0, 433, '#2bdac1', '#13b8ed'))
+    ring(0, 0, 435, ink, 7)
+    place(0, 0, t * 0.15, 1, () => {
+      c.setLineDash([23, 17])
+      ring(0, 0, 410, white, 6)
+    })
+    c.save()
+    c.beginPath()
+    c.arc(0, 0, 431, 0, tau)
+    c.clip()
+    rays(0, -100, '#ffffff42', 17, -0.13 * t)
+    const h = 3140 - 990 * pull + 360 * punch
+    bubu(34 + 12 * sin(3 * s), -80 - h * 0.134 + 40 * pull, h, 0.03 * cos(4 * s))
+    c.restore()
+  })
+  for (const side of [-1, 1]) {
+    const d = s - (side < 0 ? 0.4 : 0.8)
+    const x = 960 + side * (623 + 13 * sin(s * 4))
+    const y = 545 + side * 46 - 16 * bob
+    place(x, y, side * 0.11, pop(d), () => {
+      reveal(d, side < 0 ? '元氣' : '滿分', 0, 0, 222, 237)
+    })
+    burst(d + 0.91, x, y, 317)
+  }
+  bolt(322, 203 - 12 * bob, 1.23 * pop(s, 0.13), -0.18)
+  star(157, 759, 73 * pop(s, 0.65), s * 0.9, aqua)
+  heart(1543, 311 + 19 * sin(4 * s), 1.53 * pop(s, 0.72), 0.21)
+  star(1768, 409, 49 * pop(s, 1.06), -s, gold)
+  sun(1462, 878 - 24 * bob, 1.32 * pop(s, 1.52), 0.24, true)
+  star(542, 875, 67 * pop(s, 1.9), -s, pink)
+  ribbon('BU BU', 960, 944 - 10 * bob, 371, pop(s, 1.16), -0.056)
 }
 function hello(s) {
   stage(1380, 440, 1)

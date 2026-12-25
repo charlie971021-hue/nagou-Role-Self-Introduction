@@ -11,7 +11,6 @@ import {
   Sequence,
 } from 'remotion'
 import '@fontsource/noto-sans-tc/900.css'
-import '@fontsource/noto-sans-tc/400.css'
 import '@fontsource/fredoka/latin-700.css'
 import { lines, cues, profile, fps, cuts, mix, art } from './timeline.js'
 import { paint } from './pop.js'
@@ -24,7 +23,6 @@ async function prepare() {
   const imgs = {}
   await Promise.all([
     document.fonts.load('900 80px "Noto Sans TC"', text),
-    document.fonts.load('400 80px "Noto Sans TC"', '奈語宇俱樂部'),
     document.fonts.load('700 80px Fredoka', 'ABC123!?'),
     ...Object.entries(art).map(async ([key, file]) => {
       if (!file) return

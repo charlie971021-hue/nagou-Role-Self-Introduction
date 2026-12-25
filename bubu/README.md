@@ -23,17 +23,17 @@ npm run verify
 
 ## 美術與節奏
 
-public/bubu.png 是「活潑花飾少女的勝利手勢.png」的原檔副本。每個鏡頭都依照原圖長寬比等比縮放，透過遮罩改變取景。片頭沿用前作依品牌圖重繪、已去除紫色長方形的奈語宇俱樂部字標。若需換用正式透明圖，可在 src/timeline.js 將 art.logo 改成放在 public 下的檔名，建議使用橫式構圖。
+public/bubu.png 是「活潑花飾少女的勝利手勢.png」的原檔副本。每個鏡頭都依照原圖長寬比等比縮放，透過遮罩改變取景。開場直接聚焦布布的招牌手勢與笑容，「元氣」「滿分」兩組文字踩著節拍彈入。
 
 | 時間 | 動畫 | src/pop.js |
 | --- | --- | --- |
-| 00–04 | 星環、彩色圓點與品牌字標 | opening |
+| 00–04 | 布布特寫、元氣滿分彈跳字與星星貼紙 | opening |
 | 04–12 | 漫畫對話框打招呼、全名彈出 | hello |
 | 12–23 | 元氣充電與手帳資料卡 | profileScene |
 | 23–35 | 斜切分鏡、笑容、放大鏡與發現 | manga |
 | 35–45 | 全身亮相、應援棒與星形轉場 | finish |
 
-中文字以 Noto Sans TC 900 呈現，品牌字標使用 400，英文貼紙使用 Fredoka 700。score.mjs 合成 150 BPM 音樂及獨立音效，執行 npm run score 可重製兩個 48 kHz WAV。
+中文字以 Noto Sans TC 900 呈現，英文貼紙使用 Fredoka 700。score.mjs 合成 150 BPM 音樂及獨立音效，執行 npm run score 可重製兩個 48 kHz WAV。
 
 ## 正式配音
 

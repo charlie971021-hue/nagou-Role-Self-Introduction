@@ -58,4 +58,4 @@ export const cues = lines.flatMap((l) =>
   })),
 )
 export const mix = { music: 0.79, fx: 0.76, voice: 1 }
-export const art = { bubu: 'bubu.png', logo: null }
+export const art = { bubu: 'bubu.png' }
