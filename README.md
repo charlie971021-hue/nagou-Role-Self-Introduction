@@ -23,14 +23,14 @@ npm run verify
 
 ## 素材與品牌
 
-目前的 yu.png、li.png、fox.png 是依對話參考圖生成的暫用透明圖，表情、髮絲、尾巴及服裝細節可能和原圖不同。開場與雙人段落共用手寫程式繪製的狐狸字標。發佈前請確認角色與品牌素材。
+角色採用儲存庫原始立繪。Logo 依對話圖片以 Canvas 重繪，請在正式發佈前核對。
 
 將正式去背 PNG 放進 public，在 src/timeline.js 的 art 對應檔名。角色圖以 2:3 直式透明畫布、角色置中、耳尖和腳底各約 1% 留白為基準。每張圖在動畫中維持原始長寬比。若原圖留白不同，可在 src/paint.js 調整 portrait 的位置和高度。正式 Logo 可將 art.logo 從 null 設為 'logo.png'，建議使用約 2:1 的透明畫布，字標會在兩個段落同步替換。
 
 ## 配音與字幕
 
-- voice.csv 列出五段完整台詞、建議檔名、秒數與預定的進出點。現版沒有角色配音。
-- 錄好後將五個獨立 WAV 放入 public/voice，再將 src/timeline.js 的每個 file 從 null 改成對應路徑，例如 'voice/yu-01.wav'。每段在 Remotion 對應獨立的 Sequence，超出時間的聲音會切掉。
+- voice.csv 列出五段完整台詞、建議檔名、秒數與預定的進出點。本版為合成試配，使用 sherpa-onnx 的 vits-icefall-zh-aishell3，聲線 0 與 8，非專用臺灣華語模型。
+- 錄好後將五個獨立 WAV 放入 public/voice，可直接覆蓋同名檔案。每段在 Remotion 對應獨立的 Sequence，超出時間的聲音會切掉。
 - at 和 end 為絕對秒數，cues 為相對該段起點的秒數和字幕文字。調整後執行 npm run subtitles 更新 FoxClub.srt 與 voice.csv。成片已有字幕，剪輯時避免重複疊加。
 - mix 控制奈羽、奈維狸、音樂及音效四組音量，設為 0 可靜音。原創配樂和效果音分別在 public/music.wav、public/fx.wav，以 npm run score 重新合成。MP4 使用混音後的立體聲。
 - 如需修改段落長度，先調整 cuts，再於 paint.js 重新校對對應段落內的動畫秒數和字幕。test.mjs 與 verify.mjs 內的片長測試依本次規格固定。

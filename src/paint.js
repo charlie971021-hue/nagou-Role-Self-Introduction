@@ -330,14 +330,21 @@ function logo(x, y, k, s) {
       portrait('logo', 0, -280, 560)
       return
     }
-    seal(0, -181, pop(s, 0.05))
-    title('奈語宇俱樂部', 0, 0, 173, s, 0)
-    banner('F O X    ✦    C L U B', 0, 166, 490, pop(s, 0.55))
-    for (let a of [-1, 1]) {
-      star(558 * a, -110, 51, a * 0.4 + t * 0.24, gold)
-      glint(595 * a, -38, 25, mint)
-      glint(477 * a, 130, 38, white)
-    }
+    group(0,0,0,pop(s,0,1.1),()=>{
+      box(-512,-290,1024,580,92,'#fffffffa','#ddc9ff',9)
+      box(296,-189,144,439,0,'#b29ade')
+      path('M-294 -28 Q-35 -180 270 -97 M-236 210 Q0 310 234 166',null,'#905cb6',4)
+      path('M0 -245 Q50 -141 101 -100 Q42 -42 0 14 Q-42 -42 -101 -100 Q-50 -141 0 -245Z',white,'#7444ca',12)
+      path('M0 -200 L70 -100 L0 7 L-70 -100Z',white,'#7444ca',7)
+      group(0,-100,0,1,()=>{glint(0,0,66,'#9555cd');glint(0,0,34+9*sin(t*5),'#debfff')})
+      for(const [i,ch] of [...'奈語宇俱樂部'].entries()){
+        c.font='400 130px "Noto Sans CJK TC", sans-serif'
+        c.textAlign='center';c.textBaseline='middle';c.fillStyle='#222025'
+        c.fillText(ch,(i-2.5)*152,59)
+      }
+      glint(-298,181,24,'#988cce');glint(328,-82,21,'#f4ceff')
+      for(const [X,Y] of [[-216,169],[289,158],[292,-44]])circle(X,Y,6,'#9461b9')
+    })
   })
 }
 function intro(s) {
@@ -521,7 +528,7 @@ function bio(s) {
   star(1776, 730, 54, t * 0.5)
 }
 function second(s) {
-  const u = s - 6.25,
+  const u = s - 6.53,
     p = smooth(u, -0.85, 1.1),
     x = 1392 - 428 * p + 16 * sin(s * 2)
   medallion(x, 528, 503 + 35 * sin(t * 1.6), '#c29fff69')

@@ -7,7 +7,7 @@ export const lines = [
     who: '奈羽',
     at: 4.26,
     end: 11.75,
-    file: null,
+    file: 'voice/yu-01.wav',
     cues: [
       [0, '哈囉！大家好呀！'],
       [2.06, '我是妮依奈珍羽，'],
@@ -18,7 +18,7 @@ export const lines = [
     who: '奈羽',
     at: 12.55,
     end: 22.32,
-    file: null,
+    file: 'voice/yu-02.wav',
     cues: [
       [0, '無論是遊戲、'],
       [1.62, '故事，'],
@@ -30,7 +30,7 @@ export const lines = [
     who: '奈維狸',
     at: 23.32,
     end: 33.35,
-    file: null,
+    file: 'voice/li-03.wav',
     cues: [
       [0, '我是奈維狸！'],
       [1.95, '別看我現在這個樣子，'],
@@ -41,13 +41,13 @@ export const lines = [
     who: '奈羽',
     at: 34.35,
     end: 39.28,
-    file: null,
+    file: 'voice/yu-04.wav',
     cues: [
       [0, '那麼，'],
       [0.89, '接下來就一起看看我們的日常吧！'],
     ],
   },
-  { who: '奈維狸', at: 39.47, end: 40.95, file: null, cues: [[0, '出發囉！']] },
+  { who: '奈維狸', at: 41.42, end: 42.95, file: 'voice/li-05.wav', cues: [[0, '出發囉！']] },
 ]
 export const cues = lines.flatMap((l) =>
   l.cues.map(([time, text], i) => ({
@@ -57,4 +57,4 @@ export const cues = lines.flatMap((l) =>
     end: i + 1 < l.cues.length ? l.at + l.cues[i + 1][0] : l.end,
   })),
 )
-export const mix = { music: 0.78, fx: 0.85, 奈羽: 1, 奈維狸: 1 }
+export const mix = { music: 0.38, fx: 0.54, 奈羽: 1, 奈維狸: 1 }
