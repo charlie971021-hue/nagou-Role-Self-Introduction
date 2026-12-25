@@ -88,23 +88,35 @@ function sparkle(x, y, r, col = pearl, a = 0) {
     mark('M0 -40 Q3 -4 25 0 Q3 4 0 40 Q-3 4 -25 0 Q-3 -4 0 -40Z', col),
   )
 }
-function text(str, x, y, size, col, face = '700 "Noto Serif TC"', edge) {
-  const [weight, ...family] = face.split(' ')
-  c.font = weight + ' ' + size + 'px ' + family.join(' ')
+const white = '#fffefd',
+  night = '#493283',
+  violet = '#8753dd'
+function pop(s, d = 0, l = 0.8) {
+  const p = progress(s, d, l)
+  return 1 - cos(p * 10) * (1 - p) ** 4
+}
+function box(x, y, w, h, r, fill, border, width) {
+  c.beginPath()
+  c.roundRect(x, y, w, h, r)
+  if (border) {
+    c.strokeStyle = border
+    c.lineWidth = width
+    c.stroke()
+  }
+  c.fillStyle = fill
+  c.fill()
+}
+function text(str, x, y, size, col = white, edge, width) {
+  c.font = '900 ' + size + 'px "Noto Sans TC"'
   c.textBaseline = 'middle'
   c.textAlign = 'center'
   if (edge) {
-    c.lineWidth = Math.max(size * 0.034, 1.5)
+    c.lineWidth = width
     c.strokeStyle = edge
     c.strokeText(str, x, y)
   }
   c.fillStyle = col
   c.fillText(str, x, y)
-}
-function latin(str, x, y, size, col, tracking = 5) {
-  c.letterSpacing = tracking + 'px'
-  text(str, x, y, size, col, '400 Georgia, serif')
-  c.letterSpacing = '0px'
 }
 function floral(x, y, r, a = 0, col = gold, fill = null) {
   place(x, y, a, r / 50, () => {
@@ -287,20 +299,44 @@ function princess(x, y, h) {
   const w = (h * im.sena.width) / im.sena.height
   c.drawImage(im.sena, x - w / 2, y, w, h)
 }
-function reveal(s, str, x, y, size, spacing, col, dir = 1) {
-  for (const [i, ch] of [...str].entries()) {
-    const p = open(s, 0.17 * i, 1.08)
-    place(
-      x + (i - (str.length - 1) / 2) * spacing * dir,
-      y + 48 * (1 - p),
-      0,
-      0.88 + 0.12 * p,
-      () => {
-        text(ch, 0, 0, size, col, '700 "Noto Serif TC"', '#4b235092')
-      },
-      glide(s, 0.17 * i, 0.72),
-    )
-  }
+// Keep the FoxClub three-pass lettering and staggered spring, using the palace palette.
+function reveal(s, str, x, y, size, spacing, vertical = false) {
+  const parts = [...str].map((ch, i) => {
+    const d = (i - (str.length - 1) / 2) * spacing
+    const drift = Math.min(size * 0.065, 10) * sin(i * 2.5 + t * 3.2)
+    return {
+      ch,
+      x: vertical ? drift : d,
+      y: vertical ? d : drift,
+      k: pop(s, i * 0.079, 0.85),
+      i,
+    }
+  })
+  place(x, y, 0, 1, () => {
+    for (let layer = 0; layer < 3; layer++) {
+      for (const { ch, x: X, y: Y, k, i } of parts) {
+        place(X, Y, (i % 2 ? 1 : -1) * 0.065 + (k - 1) * 0.32, k, () => {
+          if (layer === 0)
+            text(ch, 0, size * 0.069, size, night, '#573197', size * 0.222)
+          else if (layer === 1) text(ch, 0, 0, size, white, white, size * 0.194)
+          else {
+            const fill = grad(
+              0,
+              -size * 0.44,
+              0,
+              size * 0.45,
+              ...[
+                ['#c598fa', '#9057df', '#6437c2'],
+                ['#a49cff', '#7260de', '#5537a8'],
+                ['#f4aff0', '#cd6fdb', '#9746bd'],
+              ][i % 3],
+            )
+            text(ch, 0, 0, size, fill, fill, size * 0.014)
+          }
+        })
+      }
+    }
+  })
 }
 function rule(x, y, w, p, col = gold) {
   const len = w * p
@@ -310,84 +346,53 @@ function rule(x, y, w, p, col = gold) {
   }
   diamond(x, y, 9 * p, col)
 }
-function brand(s) {
-  scene('hall', 960, 540, 1.05 + 0.05 * s)
-  rect(0, 0, W, H, '#48236e47')
-  glow(960, 512, 761, '#fff2ffc9')
-  place(960, 523, 0, 0.91 + open(s, 0, 3) * 0.11, () => {
-    dot(0, 0, 461, '#fffcf5ef')
-    garland(0, 0, 468, s)
-    if (im.logo) {
-      const w = 835,
-        h = (w * im.logo.height) / im.logo.width
-      c.drawImage(im.logo, -w / 2, -h / 2, w, h)
-      return
-    }
-    place(
+// The palace moon gate looks out over the castle before the screens open.
+function moonGate(s) {
+  const push = glide(s, 0, 4.2),
+    zoom = 1.01 + 0.18 * push
+  const x = 960,
+    y = 540 - 46 * zoom,
+    r = 390 * zoom
+  scene('hall', x, 540, zoom)
+  rect(0, 0, W, H, '#42206159')
+  c.save()
+  c.beginPath()
+  c.arc(x, y, r, 0, tau)
+  c.clip()
+  const img = im.castle
+  const w = r * 3.66,
+    h = (w * img.height) / img.width
+  c.drawImage(img, x - w * (0.665 + 0.055 * push), y - h * 0.49, w, h)
+  glow(x, y, 760 * (1 - glide(s, 0, 1.4)) + 1, '#fff8efe6')
+  c.restore()
+  ring(x, y, r, gold, 7)
+  garland(x, y, r + 13, s)
+  for (const side of [-1, 1]) {
+    beads(
+      x + side * (725 + 113 * push),
       0,
-      -13,
+      294,
+      1.13,
+      0.035 * sin(1.75 * s + side),
+    )
+    beads(
+      x + side * (665 + 113 * push),
       0,
-      0.88,
-      () => {
-        const p = glide(s, 0.17, 1.09)
-        c.save()
-        c.setLineDash([1200 * p, 1300])
-        mark(
-          'M-294 -28 Q-35 -180 270 -97 M-236 210 Q0 310 234 166',
-          null,
-          '#905cb6',
-          4,
-        )
-        mark(
-          'M0 -245 Q50 -141 101 -100 Q42 -42 0 14 Q-42 -42 -101 -100 Q-50 -141 0 -245Z',
-          pearl,
-          '#7444ca',
-          10,
-        )
-        mark('M0 -200 L70 -100 L0 7 L-70 -100Z', pearl, '#7444ca', 7)
-        c.restore()
-        sparkle(0, -100, 64 * p, '#9555cd')
-        sparkle(0, -100, (37 + 8 * sin(s * 5)) * p, '#debfff')
-        for (const [i, ch] of [...'奈語宇俱樂部'].entries()) {
-          let q = open(s, 0.46 + i * 0.09, 0.89)
-          place(
-            (i - 2.5) * 150,
-            63 + 39 * (1 - q),
-            0,
-            1,
-            () => text(ch, 0, 0, 130, '#211627', '400 "Noto Sans TC"'),
-            q,
-          )
-        }
-        sparkle(-298, 181, 19 * p, '#988cce')
-        sparkle(328, -82, 21 * p, '#a884dc')
-        for (const [X, Y] of [
-          [-216, 169],
-          [289, 158],
-          [292, -44],
-        ])
-          dot(X, Y, 6 * p, '#9461b9')
-      },
-      open(s, 0, 0.68),
+      155,
+      0.81,
+      0.046 * sin(1.68 * s + side),
     )
-    for (const a of [-1, 1]) {
-      floral(0, 355 * a, 33, 0.16 * s, bronze)
-      for (let i = 0; i < 4; i++) diamond((i - 1.5) * 112, 355 * a, 5, bronze)
+    for (let i = 0; i < 32; i++) {
+      const p = progress(s, 0.42 + i * 0.016, 2.58)
+      const X = x + side * (1060 - 1060 * p)
+      const Y = y + 211 * cos(PI * 1.55 * p) + side * 80 * sin(PI * 2 * p)
+      const k = (1 - i / 32) * sin(PI * p)
+      if (!i) glow(X, Y, 145 * k + 1, '#ffda9edb')
+      sparkle(X, Y, (i ? 9 : 39) * k, i % 2 ? pearl : gold)
     }
-  })
-  for (const a of [-1, 1]) {
-    const X = 960 + a * (1120 - 1120 * glide(s, 0.3, 2.66)),
-      Y = 540 + a * 282
-    glow(X, Y, 143, '#fff5bdc8')
-    rect(
-      X - 440,
-      Y,
-      880,
-      3,
-      grad(X - 440, Y, X + 440, Y, '#ffde8400', '#fff8ca', '#ffde8400'),
-    )
-    sparkle(X, Y, 33)
   }
+  petals(s, 42, 0.88)
+  glow(x, y, 1 + 520 * glide(s, 2.84, 0.96), '#fff1daed')
 }
 function arrival(s) {
   const p = glide(s, 0, 2.25),
@@ -435,17 +440,9 @@ function arrival(s) {
       glow(0, 0, 540, '#2b0a55dd')
       fox(0, -254, open(s, 1.1, 1), gold, '#51266a')
       rule(0, -167, 344, open(s, 1.24, 1.1))
-      reveal(
-        s - 1.43,
-        '瀨奈白狸',
-        0,
-        -34,
-        180,
-        203,
-        grad(0, -116, 0, 52, pearl, pearl, '#f8d593'),
-      )
+      reveal(s - 1.43, '瀨奈白狸', 0, -34, 174, 184)
       rule(0, 101, 344, open(s, 2.06, 1))
-      reveal(s - 3.7, '貍宴城公主', 0, 171, 54, 74, pearl)
+      reveal(s - 3.7, '貍宴城公主', 0, 171, 54, 69)
     },
     glide(s, 0.92, 1),
   )
@@ -499,39 +496,27 @@ function scroll(s) {
     }
     for (let i = 0; i < 3; i++) ring(0, -10, 292 + 7 * i, '#8944a01a', 1.5)
     fox(0, -274, 0.6, bronze, '#fffaf3')
-    place(
-      0,
-      -184,
-      0,
-      1,
-      () => text('瀨奈白狸', 0, 0, 74, ink),
-      open(s, 0.38, 0.86),
-    )
+    reveal(s - 0.43, '瀨奈白狸', 0, -187, 80, 85)
     rule(0, -120, 340, open(s, 0.58, 1), bronze)
     profile.forEach(([key, value], i) => {
-      let d = 1.06 + i * 1.23,
-        F = open(s, d, 0.95),
-        Y = -69 + 86 * i
+      const q = pop(s, 1.06 + i * 1.23, 0.81)
       place(
-        0,
-        Y,
+        (1 - q) * 340,
+        -67 + 86 * i,
         0,
         1,
         () => {
-          if (i < 4) line(-310, 43, 310, 43, '#d4b185', 1.3)
-          diamond(-293, 0, 7, bronze)
-          text(key, -178, 0, 40, plum)
-          line(-64, -22, -64, 22, '#c6985f', 2)
-          text(value, 122 + 64 * (1 - F), 0, 48, ink)
+          box(-342, -36, 684, 72, 36, '#ffffffef', '#d5b8fd', 4)
+          box(-335, -30, 220, 60, 30, i % 2 ? '#796acb' : violet)
+          text(key, -225, 0, 38)
+          text(value, 86, -1, 48, night)
           if (i === 4) {
-            dot(277, 0, 13, pearl)
-            ring(277, 0, 13, bronze, 2)
-            dot(308, 0, 13, plum)
-          }
-          const pulse = sin(PI * progress(s, d, 1.21))
-          sparkle(-286 + 596 * F, 42, 19 * pulse, '#e5aa43')
+            dot(259, 0, 13, white)
+            ring(259, 0, 13, bronze, 2)
+            dot(294, 0, 13, violet)
+          } else sparkle(288, 0, 14, gold)
         },
-        F,
+        q,
       )
     })
     c.restore()
@@ -564,7 +549,7 @@ function detail(s) {
     princess(510 + 38 * f, 31 + 17 * f, 1690 - 185 * f)
     glow(1371, 559, 515, '#391045b0')
     rule(1373, 471, 351, open(age, 0, 0.91))
-    reveal(age - 0.11, '貍宴城公主', 1373, 583, 111, 132, pearl)
+    reveal(age - 0.11, '貍宴城公主', 1373, 583, 111, 132)
     rule(1373, 687, 351, open(age, 0.25, 1.15))
     fox(1373, 372, 0.83 * open(age, 0.2, 0.8), gold, plum)
   } else {
@@ -601,7 +586,6 @@ function detail(s) {
         12,
         shot === 0 ? 82 : 106,
         shot === 0 ? 97 : 121,
-        pearl,
       )
       rule(0, 115, 324, open(age, 0.22, 0.92))
       if (shot === 0) {
@@ -700,17 +684,7 @@ function ending(s) {
           diamond(0, len * j, 19, plum, gold)
           floral(0, (len + 39) * j, 23, 0.1 * t, gold, plum)
         }
-        for (let [i, ch] of [...str].entries()) {
-          const k = open(s, 1.18 + i * 0.17, 0.92)
-          place(
-            0,
-            (i - (str.length - 1) / 2) * (size + 19) + 26 * (1 - k),
-            0,
-            1,
-            () => text(ch, 0, 0, size, pearl),
-            k,
-          )
-        }
+        reveal(s - 1.18, str, 0, 0, size, size + 20, true)
       },
       open(s, 0.47, 0.83),
     )
@@ -742,47 +716,24 @@ function ending(s) {
   }
 }
 function caption() {
-  const cue = cues.find((q) => t >= q.start && t < q.end)
+  const cue = cues.find((a) => t >= a.start && t < a.end)
   if (!cue) return
-  const p = open(t, cue.start, 0.18)
-  const w = cue.text.length * 24 + 88
+  const k = 1 - (1 - progress(t, cue.start, 0.16)) ** 4
+  // A little extra space for the four-character speaker name.
+  const w = cue.text.length * 49 + 277
   place(
     960,
-    968 + 14 * (1 - p),
+    971 + 24 * (1 - k),
     0,
     1,
     () => {
-      rect(
-        -w - 100,
-        -49,
-        2 * w + 200,
-        98,
-        grad(
-          -w - 100,
-          0,
-          w + 100,
-          0,
-          '#23082700',
-          '#2b103eea',
-          '#2b103ef5',
-          '#2b103eea',
-          '#23082700',
-        ),
-      )
-      for (let a of [-1, 1]) {
-        line(
-          -w,
-          49 * a,
-          w,
-          49 * a,
-          grad(-w, 0, w, 0, '#f9dc9600', gold, '#f9dc9600'),
-          2,
-        )
-        diamond((w - 32) * a, 0, 7, gold)
-      }
-      text(cue.text, 0, -2, 46, pearl, '700 "Noto Serif TC"', ink)
+      box(-w / 2, -49, w, 105, 54, '#47267870')
+      box(-w / 2, -51, w, 98, 49, '#fffffffa', violet, 6)
+      box(-w / 2 + 11, -40, 191, 76, 38, violet)
+      text('瀨奈白狸', -w / 2 + 106, -4, 36)
+      text(cue.text, 105, -5, 48, night)
     },
-    Math.min(p, (cue.end - t) * 13),
+    Math.min(k, (cue.end - t) * 16),
   )
 }
 function transition(d, i) {
@@ -828,7 +779,7 @@ export function paint(ctx, time, images) {
   c.lineCap = 'round'
   c.imageSmoothingQuality = 'high'
   const i = cuts.findLastIndex((a) => a <= t)
-  ;[brand, arrival, scroll, detail, ending][i](t - cuts[i])
+  ;[moonGate, arrival, scroll, detail, ending][i](t - cuts[i])
   place(
     0,
     0,

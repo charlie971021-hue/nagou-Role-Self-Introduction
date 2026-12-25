@@ -10,8 +10,7 @@ import {
   Audio,
   Sequence,
 } from 'remotion'
-import '@fontsource/noto-serif-tc/700.css'
-import '@fontsource/noto-sans-tc/400.css'
+import '@fontsource/noto-sans-tc/900.css'
 import { lines, cues, profile, fps, cuts, mix, art } from './timeline.js'
 import { paint } from './palace.js'
 let loaded
@@ -22,8 +21,7 @@ async function prepare() {
     cues.map((c) => c.text).join('')
   const imgs = {}
   await Promise.all([
-    document.fonts.load('700 80px "Noto Serif TC"', text),
-    document.fonts.load('400 80px "Noto Sans TC"', '奈語宇俱樂部'),
+    document.fonts.load('900 80px "Noto Sans TC"', text),
     ...Object.entries(art).map(async ([key, file]) => {
       if (!file) return
       const img = new Image()

@@ -13,13 +13,12 @@
     "score": "node score.mjs"
   },
   "dependencies": {
+    "@fontsource/noto-sans-tc": "5",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/renderer": "4.0.551",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.551",
-    "@remotion/cli": "4.0.551",
-    "@remotion/bundler": "4.0.551",
-    "@remotion/renderer": "4.0.551",
-    "@fontsource/noto-serif-tc": "5",
-    "@fontsource/noto-sans-tc": "5"
+    "remotion": "4.0.551"
   }
 }

@@ -13,7 +13,7 @@ test('timing and cues', () => {
         c.end <= 45 &&
         c.end - c.start > 0.7,
     )
-    assert.ok(c.text.length * 49 + 249 < 1730)
+    assert.ok(c.text.length * 49 + 277 < 1730)
   }
 })
 test('art and soundtrack', () => {
@@ -28,8 +28,13 @@ test('art and soundtrack', () => {
 import { paint } from './src/palace.js'
 test('all frames use finite coordinates, balanced canvas state and valid artwork', () => {
   let depth = 0
+  const words = new Set()
   const ctx = new Proxy(
     {
+      fillText(value) {
+        assert.match(this.font, /^900 [0-9.]+px "Noto Sans TC"$/)
+        words.add(value)
+      },
       save() {
         depth++
       },
@@ -73,7 +78,14 @@ test('all frames use finite coordinates, balanced canvas state and valid artwork
         .map((k) => [k, { width: 1024, height: 1536 }]),
     )
     for (let i = 0; i < fps * cuts.at(-1); i++) {
+      words.clear()
       paint(ctx, i / fps, images)
+      if (i < cuts[1] * fps) assert.equal(words.size, 0)
+      const cue = cues.find(q => i === Math.round((q.start + q.end) * fps / 2))
+      if (cue) {
+        assert.ok(words.has('瀨奈白狸'))
+        assert.ok(words.has(cue.text))
+      }
       assert.equal(depth, 0)
     }
   } finally {

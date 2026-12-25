@@ -62,5 +62,4 @@ export const art = {
   sena: 'sena.png',
   hall: 'hall.png',
   castle: 'castle.png',
-  logo: null,
 }
