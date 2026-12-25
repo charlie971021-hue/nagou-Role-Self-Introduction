@@ -29,8 +29,8 @@ npm run verify
 
 ## 配音與字幕
 
-- voice.csv 列出五段完整台詞、建議檔名、秒數與預定的進出點。本版為合成試配，使用 sherpa-onnx 的 vits-icefall-zh-aishell3，聲線 0 與 8，非專用臺灣華語模型。
-- 錄好後將五個獨立 WAV 放入 public/voice，可直接覆蓋同名檔案。每段在 Remotion 對應獨立的 Sequence，超出時間的聲音會切掉。
+- voice.csv 列出五段完整台詞、建議檔名、秒數與預定的進出點。本版只混入配樂和音效，字幕使用預估時間。
+- 錄好後將五個獨立 WAV 放入 public/voice，在 src/timeline.js 將各段 file 從 null 改成相應路徑，例如 "voice/yu-01.wav"。每段在 Remotion 對應獨立的 Sequence，超出時間的聲音會切掉。
 - at 和 end 為絕對秒數，cues 為相對該段起點的秒數和字幕文字。調整後執行 npm run subtitles 更新 FoxClub.srt 與 voice.csv。成片已有字幕，剪輯時避免重複疊加。
 - mix 控制奈羽、奈維狸、音樂及音效四組音量，設為 0 可靜音。原創配樂和效果音分別在 public/music.wav、public/fx.wav，以 npm run score 重新合成。MP4 使用混音後的立體聲。
 - 如需修改段落長度，先調整 cuts，再於 paint.js 重新校對對應段落內的動畫秒數和字幕。test.mjs 與 verify.mjs 內的片長測試依本次規格固定。

@@ -332,7 +332,6 @@ function logo(x, y, k, s) {
     }
     group(0,0,0,pop(s,0,1.1),()=>{
       box(-512,-290,1024,580,92,'#fffffffa','#ddc9ff',9)
-      box(296,-189,144,439,0,'#b29ade')
       path('M-294 -28 Q-35 -180 270 -97 M-236 210 Q0 310 234 166',null,'#905cb6',4)
       path('M0 -245 Q50 -141 101 -100 Q42 -42 0 14 Q-42 -42 -101 -100 Q-50 -141 0 -245Z',white,'#7444ca',12)
       path('M0 -200 L70 -100 L0 7 L-70 -100Z',white,'#7444ca',7)
@@ -342,7 +341,7 @@ function logo(x, y, k, s) {
         c.textAlign='center';c.textBaseline='middle';c.fillStyle='#222025'
         c.fillText(ch,(i-2.5)*152,59)
       }
-      glint(-298,181,24,'#988cce');glint(328,-82,21,'#f4ceff')
+      glint(-298,181,24,'#988cce');glint(328,-82,21,'#a884dc')
       for(const [X,Y] of [[-216,169],[289,158],[292,-44]])circle(X,Y,6,'#9461b9')
     })
   })
@@ -623,7 +622,7 @@ function duo(s) {
   const jump = sin(pi * ramp(s, 5.35, 0.6))
   const z = smooth(s, 1.88, 2.3),
     go = smooth(s, 6.24, 0.78)
-  const h = 1330 + 461 * z + 450 * go
+  const h = 940 + 851 * z + 450 * go
   medallion(981, 553, 645, '#ffb2fa42')
   orbit(960, 502, 901, 320, -0.17, t)
   orbit(960, 502, 894, 388, 0.24, -t * 0.62)
@@ -631,14 +630,14 @@ function duo(s) {
     b = pop(s, 0.24, 1.15)
   portrait(
     'yu',
-    615 - 813 * (1 - a) - 55 * z,
-    52 + 14 * sin(t * 2) - 64 * go - 22 * z,
+    536 - 813 * (1 - a) - 55 * z,
+    49 + 14 * sin(t * 2) - 64 * go - 22 * z,
     h,
     -0.058 + 0.02 * sin(s * 3),
   )
   portrait(
     'li',
-    1313 + 890 * (1 - b) + 50 * z,
+    1380 + 890 * (1 - b) + 50 * z,
     92 + 11 * cos(t * 3) - 59 * go - 27 * z - 47 * jump,
     h * 0.945,
     0.04 + 0.016 * cos(s * 3),
@@ -662,10 +661,18 @@ function duo(s) {
       [gold, mint, pink][j % 3],
     )
 }
+function foxDash(s) {
+  const p = smooth(s, 0.12, 2.15)
+  group(-160 + 2250*p, 890 - 890*p - 90*sin(pi*p), -0.32 + 0.15*cos(6*pi*p), 1.15, () => {
+    path('M-34 4 Q-99 34 -127 -54 Q-102 -37 -71 -41 Q-43 -41 -27 -14 C-6 -27 10 -9 31 -24 L32 -56 L50 -43 L68 -64 L66 -32 L89 -21 Q81 -7 57 -6 L90 9 Q95 18 83 18 L39 10 Q7 26 -16 16 L-60 39 Q-72 40 -66 29 L-42 10Z', white)
+    glint(51,-23,5,violet)
+  })
+}
 function ending(s) {
   let p = smooth(s, 0, 2.23)
   orbit(960, 540, 740, 280, -0.42, t * 1.5)
   trail(s, 90, 900, -0.42, 18, white)
+  foxDash(s)
   group(-291 + 2580 * p, 900 - 806 * p + 92 * sin(t * 3), -0.31, 1, () => {
     for (let i = 0; i < 5; i++)
       group(0, 0, (i - 2) * 0.035, 1, () => {
