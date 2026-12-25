@@ -1,0 +1,25 @@
+{
+  "name": "sena-palace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "remotion studio src/index.jsx",
+    "test": "node --test test.mjs",
+    "samples": "node samples.mjs",
+    "render": "remotion render src/index.jsx Sena out/Sena.mp4 --concurrency=4 --crf=17 --jpeg-quality=95 --audio-bitrate=256k",
+    "verify": "node verify.mjs",
+    "cues": "node cues.mjs",
+    "score": "node score.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "@fontsource/noto-serif-tc": "5",
+    "@fontsource/noto-sans-tc": "5"
+  }
+}
