@@ -17,7 +17,7 @@ import { paint } from './paint.js'
 let assets
 async function prepare() {
   const glyphs =
-    '奈語宇俱樂部妮依珍羽維狸白色小狐狸人類形態出發囉實際年齡身高歲暱稱生日月粉絲名稱遊戲故事冒險變！' +
+    '奈語宇俱樂部妮依珍羽維狸白色小狐狸人類形態出發囉實際年齡身高歲簡稱：生日月粉絲名稱遊戲故事冒險變！' +
     cues.map((c) => c.text).join('')
   await Promise.all([
     document.fonts.load('900 60px "Noto Sans TC"', glyphs),

@@ -494,7 +494,8 @@ function bio(s) {
     box(-413, -396, 826, 764, 51, null, '#bc98ea', 4)
     c.setLineDash([])
     banner('P R O F I L E    0 1', 0, -395, 464, 1)
-    title('奈羽', 0, -280, 98, s - 0.24, 0)
+    title('妮依奈珍羽', 0, -295, 86, s - 0.24, 0)
+    group(0, -222, 0, pop(s, 0.65), () => label('簡稱：奈羽', 0, 0, 32, night))
     facts(
       [
         ['年齡', '16 歲'],
