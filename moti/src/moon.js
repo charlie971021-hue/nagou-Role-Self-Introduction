@@ -911,7 +911,7 @@ function sweep(d) {
     )
   }
 }
-export function paint(ctx, time, images) {
+export function paint(ctx, time, images, subtitles = true) {
   c = ctx
   t = time
   im = images
@@ -931,7 +931,7 @@ export function paint(ctx, time, images) {
       else sweep(d)
     }
   }
-  caption()
+  if (subtitles) caption()
   if (t < 1.68) {
     const p = glide(t, 0, 1.68)
     for (let i = 0; i < 19; i++)

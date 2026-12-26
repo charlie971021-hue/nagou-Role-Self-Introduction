@@ -769,7 +769,7 @@ function finish(s) {
     dot(960, 540, 1120 * glide(s, 8.94, 0.91), pearl)
   }
 }
-export function paint(ctx, time, images) {
+export function paint(ctx, time, images, subtitles = true) {
   c = ctx
   t = time
   im = images
@@ -778,7 +778,7 @@ export function paint(ctx, time, images) {
   c.imageSmoothingQuality = 'high'
   const i = cuts.findLastIndex((a) => a <= t)
   ;[opening, hello, profileScene, manga, finish][i](t - cuts[i])
-  caption()
+  if (subtitles) caption()
   for (let j = 1; j < cuts.length - 1; j++) {
     const d = t - cuts[j]
     if (j % 2 === 0) wave(d)

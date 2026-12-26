@@ -324,21 +324,21 @@ function title(txt, x, y, size, s, rot = -0.065) {
         })
   })
 }
-function logo(x, y, k, s) {
+function logo(x, y, k, s, onSky = false) {
   group(x, y, -0.055, k, () => {
     if (im.logo) {
       portrait('logo', 0, -280, 560)
       return
     }
     group(0,0,0,pop(s,0,1.1),()=>{
-      box(-512,-290,1024,580,92,'#fffffffa','#ddc9ff',9)
+      if (!onSky) box(-512,-290,1024,580,92,'#fffffffa','#ddc9ff',9)
       path('M-294 -28 Q-35 -180 270 -97 M-236 210 Q0 310 234 166',null,'#905cb6',4)
       path('M0 -245 Q50 -141 101 -100 Q42 -42 0 14 Q-42 -42 -101 -100 Q-50 -141 0 -245Z',white,'#7444ca',12)
       path('M0 -200 L70 -100 L0 7 L-70 -100Z',white,'#7444ca',7)
       group(0,-100,0,1,()=>{glint(0,0,66,'#9555cd');glint(0,0,34+9*sin(t*5),'#debfff')})
       for(const [i,ch] of [...'奈語宇俱樂部'].entries()){
         c.font='400 130px "Noto Sans CJK TC", sans-serif'
-        c.textAlign='center';c.textBaseline='middle';c.fillStyle='#222025'
+        c.textAlign='center';c.textBaseline='middle';c.fillStyle=onSky ? white : "#222025"
         c.fillText(ch,(i-2.5)*152,59)
       }
       glint(-298,181,24,'#988cce');glint(328,-82,21,'#a884dc')
@@ -735,7 +735,7 @@ function sub() {
     Math.min(k, (end - t) * 16),
   )
 }
-export function paint(ctx, time, images) {
+export function paint(ctx, time, images, subtitles = true) {
   c = ctx
   t = time
   im = images
@@ -761,7 +761,7 @@ export function paint(ctx, time, images) {
     },
     1 - smooth(t, 43.6, 0.85),
   )
-  sub()
+  if (subtitles) sub()
   cuts.slice(1, -1).forEach((x, i) => transition(t - x, i))
 }
 function transition(d, i) {
@@ -813,4 +813,12 @@ function transition(d, i) {
     if (i === 3) star(0, 0, r * 0.42, -d * 2.2)
     else seal(0, 0, r / 460)
   })
+}
+
+// Render the same cleaned emblem over the ensemble sky, without the opening card.
+export function emblem(ctx, time, x, y, k) {
+  c = ctx
+  t = time
+  im = {}
+  logo(x, y, k, 2, true)
 }

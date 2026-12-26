@@ -914,7 +914,7 @@ function heartWipe(d) {
       white,
     )
 }
-export function paint(ctx, time, images) {
+export function paint(ctx, time, images, subtitles = true) {
   c = ctx
   t = time
   im = images
@@ -932,7 +932,7 @@ export function paint(ctx, time, images) {
       else heartWipe(d)
     }
   }
-  caption()
+  if (subtitles) caption()
   if (t >= 43.53) {
     const u = glide(t, 43.53, 1.45)
     for (let i = 0; i < 18; i++)

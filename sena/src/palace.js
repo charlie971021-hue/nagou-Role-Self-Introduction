@@ -771,7 +771,7 @@ function transition(d, i) {
     })
   }
 }
-export function paint(ctx, time, images) {
+export function paint(ctx, time, images, subtitles = true) {
   c = ctx
   im = images
   t = time
@@ -792,6 +792,6 @@ export function paint(ctx, time, images) {
     },
     1 - glide(t, 41, 2),
   )
-  caption()
+  if (subtitles) caption()
   cuts.slice(1, -1).forEach((s, j) => transition(t - s, j))
 }

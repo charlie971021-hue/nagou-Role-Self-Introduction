@@ -742,7 +742,7 @@ function transition(d) {
     flare(W * p, 484, 403)
   })
 }
-export function paint(ctx, time, images) {
+export function paint(ctx, time, images, subtitles = true) {
   c = ctx
   t = time
   im = images
@@ -758,7 +758,7 @@ export function paint(ctx, time, images) {
   frame()
   for (const at of [cuts[1], cuts[2], cuts[2] + 4, cuts[2] + 8, cuts[3]])
     transition(t - at)
-  caption()
+  if (subtitles) caption()
   if (t < 0.73)
     veil(0.53 * (1 - glide(t, 0, 0.73)), () => rect(0, 0, W, H, '#090212'))
   if (t > 43.3) {

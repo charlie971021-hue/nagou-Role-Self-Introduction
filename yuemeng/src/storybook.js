@@ -947,7 +947,7 @@ function starlight(d, blue) {
     )
   }
 }
-export function paint(ctx, time, images) {
+export function paint(ctx, time, images, subtitles = true) {
   c = ctx
   t = time
   im = images
@@ -959,7 +959,7 @@ export function paint(ctx, time, images) {
   ;[introduction, pages, dreams, beyond, ending][i](t - starts[i])
   floating()
   for (let j = 1; j < starts.length; j++) starlight(t - starts[j], j !== 1)
-  caption()
+  if (subtitles) caption()
   if (t > 43.47) {
     const k = glide(t, 43.47, 1.42)
     glow(1301, 416, k * 1811, '#fff9cfdf')
