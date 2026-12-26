@@ -56,7 +56,7 @@ function roll(label, id, len, lead, rests, tail, picture, words) {
       start: head + time(start) - 0.045,
       end: head + time(end) + 0.11,
       speaker,
-      text,
+      text: text.replace(/[，,、]+$/, ''),
     })
   }
   head += duration

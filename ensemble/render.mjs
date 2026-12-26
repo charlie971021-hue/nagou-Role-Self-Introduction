@@ -21,7 +21,28 @@ const path = (i) => folder + '/' + String(i).padStart(5, '0') + '.jpg'
 let jobs = start.includes(',')
   ? start.split(',').map(Number)
   : Array.from({ length: end - start }, (_, j) => Number(start) + j)
-jobs = jobs.filter((i) => !existsSync(path(i)))
+// A cached frame with an earlier burned-in caption must be repainted.
+const stamp = folder + '/captions.json'
+const previous = existsSync(stamp)
+  ? JSON.parse(readFileSync(stamp, 'utf8'))
+  : []
+function markComplete() {
+  if (start === '0' && Number(end) === frames) {
+    writeFileSync(stamp + '.tmp', JSON.stringify(cues))
+    renameSync(stamp + '.tmp', stamp)
+  }
+}
+const changed = new Set()
+for (const i of new Set([...previous.keys(), ...cues.keys()])) {
+  if (JSON.stringify(previous[i]) === JSON.stringify(cues[i])) continue
+  for (const q of [previous[i], cues[i]]) {
+    if (q)
+      for (let j = Math.floor(q.start * 60); j <= Math.ceil(q.end * 60); j++)
+        changed.add(j)
+  }
+}
+
+jobs = jobs.filter((i) => changed.has(i) || !existsSync(path(i)))
 
 const total = jobs.length
 const js = [
@@ -46,7 +67,10 @@ writeFileSync(
   'ensemble/out/cut.json',
   JSON.stringify({ frames, reels, cues, colors, names, portraits }, null, 2),
 )
-if (!jobs.length) process.exit(0)
+if (!jobs.length) {
+  markComplete()
+  process.exit(0)
+}
 const html = `<!doctype html><meta charset=utf-8><link rel="stylesheet" href="/node_modules/@fontsource/noto-sans-tc/900.css">
 <link rel="stylesheet" href="/node_modules/@fontsource/fredoka/latin-700.css">
 <canvas width=1920 height=1080></canvas><script type=module>
@@ -97,7 +121,10 @@ const server = createServer(async (req, res) => {
           'fps',
           file,
         )
-      if (completed === total) stop(0)
+      if (completed === total) {
+        markComplete()
+        stop(0)
+      }
     }
     return res.end(String(jobs.shift() ?? ''))
   }

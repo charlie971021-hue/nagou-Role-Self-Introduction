@@ -22,6 +22,7 @@ test('One subtitle at a time, eight speakers, three chorus slates and a final ho
   for (const [i, q] of cues.entries()) {
     assert.ok(q.end - q.start > 0.8)
     assert.ok(q.start >= (cues[i - 1]?.end || 0))
+    assert.doesNotMatch(q.text, /[，,、]$/)
     assert.ok(q.text.length * 44 + 320 < 1650)
   }
   assert.deepEqual(

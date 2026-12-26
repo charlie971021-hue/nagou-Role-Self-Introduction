@@ -19,20 +19,23 @@ def read(name):
     return y.astype("f") / 32768
 
 
-v = read("voices")
+v = read("voices") + read("pickups")
+supplied = json.loads((out / "pickups.json").read_text())
+assert len(supplied) == 25 and all(row[3] for row in supplied[1:]), (
+    "Expected all 24 ensemble takes"
+)
 mix = read("mix")
 assert np.max(np.abs(mix)) < 0.96
 gaps = []
 for q in cut["cues"]:
-    if q["speaker"] == 8:
-        continue
+    assert not q["text"].endswith(("，", ",", "、"))
     start, end = (round(s * R) for s in (q["start"], q["end"]))
     clip = v[start:end]
     rms = np.mean(clip**2) ** 0.5
     if rms < 0.01:
         gaps.append(q)
 assert not gaps, gaps
-print("Checked speech activity for", len(cut["cues"]) - 3, "spoken captions.")
+print("Checked speech activity for", len(cut["cues"]), "spoken captions.")
 for r in cut["reels"]:
     a = round(R * r["head"])
     b = round(R * (r["head"] + r["duration"]))

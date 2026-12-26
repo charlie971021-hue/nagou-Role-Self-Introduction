@@ -1,4 +1,4 @@
-"""48 kHz stereo mix. Never stretch, synthesize or tune dialogue."""
+"""48 kHz stereo mix. Individual dialogue stays at its original speed. Chorus timing uses only the supplied takes."""
 
 import itertools
 import json
@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pyloudnorm as pyln
+from chorus import mix_calls
 from scipy.io import wavfile
 from scipy.ndimage import gaussian_filter1d, maximum_filter1d
 from scipy.signal import lfilter
@@ -236,6 +237,13 @@ for i, q in enumerate(edit["cues"][-11:]):
         )
 wind(at + 30.96)
 # Missing voices are optional clean takes with the first syllable at time 0.
+reels = list(inputs.rglob("*T15_48_44*.mp3"))
+if len(reels) > 1:
+    raise ValueError("Expected one eight-take reel")
+calls = edit["cues"][-3:]
+if reels:
+    for cue, clip in zip(calls, mix_calls(load(reels[0]), calls), strict=True):
+        place(extra, cue["start"], clip)
 slots = []
 for slot, time, duration in [("kuro-history", edit["reels"][3]["head"] + 8.04, 3.8)] + [
     (str(j + 1) + "-" + p, q["start"], q["end"] - q["start"] + 0.06)
@@ -243,7 +251,12 @@ for slot, time, duration in [("kuro-history", edit["reels"][3]["head"] + 8.04, 3
     for p in edit["portraits"]
 ]:
     path = inputs / "pickups" / (slot + ".wav")
-    slots.append([slot + ".wav", round(time, 3), round(duration, 3), path.exists()])
+    covered = bool(reels) and slot != "kuro-history"
+    slots.append(
+        [slot + ".wav", round(time, 3), round(duration, 3), covered or path.exists()]
+    )
+    if covered:
+        continue
     if path.exists():
         x = load(path)
         if len(x) > n(duration):
@@ -269,8 +282,19 @@ env = np.sqrt(np.mean(dialogue.reshape(-1, 480, 2) ** 2, axis=(1, 2)))
 duck = gaussian_filter1d(maximum_filter1d(np.clip(env * 92, 0, 1), size=51), sigma=13)
 music *= np.repeat(10 ** (-6.5 * duck / 20), 480)[:, None]
 fx = norm(fx, -31)
+# Keep the chime attacks clear of the comparatively soft first consonants.
+if reels:
+    for cue in calls:
+        a, b = n(cue["start"] - 0.16), n(cue["end"])
+        gain = np.interp(
+            np.arange(b - a) / R, [0, 0.15, 0.48, 0.83], [0, -4.5, -4.5, 0]
+        )
+        for track in (music, fx):
+            track[a:b] *= (10 ** (gain / 20))[:, None]
 write("voices", voice)
 write("pickups", extra)
+if reels:
+    write("EightLights-Chorus", extra[n(calls[0]["start"]) : n(calls[-1]["end"])])
 write("instrumental", music + fx)
 print(
     "voice/music/FX",
