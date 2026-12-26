@@ -1,6 +1,8 @@
 # 奈語宇俱樂部 ｜ 角色介紹
 
-[八色星光・全員集結｜整合版與配音說明](ensemble/README.md)
+[八色星光・全員集結｜整合版與配音說明](ensemble/README.md) · [下載完整網頁版 MP4](https://github.com/charlie971021-hue/nagou-Role-Self-Introduction/raw/refs/heads/main/downloads/EightLights-Web.mp4)
+
+## 妮依奈珍羽 × 奈維狸 單片版
 
 45 秒，1920 × 1080，60 FPS。此專案只包含角色介紹。片尾以光帶收至接近白色的畫面，可接日常篇。
 

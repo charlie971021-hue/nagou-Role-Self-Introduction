@@ -48,3 +48,12 @@ bash ensemble/finish.sh
 ```
 
 成品位於 ensemble/out/EightLights.mp4。獨立字幕、補錄表、章節、音訊分軌與渲染中間檔均在同一目錄。原始七個單片專案仍可獨立渲染。
+
+## 網頁下載版
+
+GitHub 一般儲存庫有單檔大小限制。執行以下指令可從相同的 14,850 張原始畫格與混音 WAV 產生體積較小的 MP4。網頁版維持原始解析度、幀率、章節和字幕。高畫質母檔則保存在工作區。
+
+```bash
+bash ensemble/web.sh
+python3 ensemble/verify.py --web
+```

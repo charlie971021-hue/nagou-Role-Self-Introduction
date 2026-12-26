@@ -45,7 +45,7 @@ for r in cut["reels"]:
     )
 if "--audio-only" in sys.argv:
     sys.exit()
-movie = out / "EightLights.mp4"
+movie = out / ("EightLights-Web.mp4" if "--web" in sys.argv else "EightLights.mp4")
 m = json.loads(
     subprocess.check_output(
         [
